@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Compress Files — DocFlow</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">DocFlow</a>
+      <nav class="nav">
+        <a href="compress.html">Compress</a>
+        <a href="pdf-tools.html">PDF Tools</a>
+        <a href="image-tools.html">Image Tools</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="toolpage">
+      <h1>Compress Document</h1>
+      <p class="muted">Drop or choose files to reduce size. Supports PDF, DOCX, PPTX.</p>
+
+      <div id="uploader" class="uploader" aria-labelledby="uploader-heading">
+        <h2 id="uploader-heading" class="visually-hidden">Upload files</h2>
+
+        <div id="dropzone" class="dropzone" tabindex="0" role="button">
+          <input id="file-input" type="file" multiple />
+          <div class="dz-inner">
+            <svg class="icon" width="48" height="48" viewBox="0 0 24 24" aria-hidden>
+              <path d="M12 2v10" stroke="currentColor" stroke-width="1.5" fill="none"></path>
+              <path d="M5 12h14" stroke="currentColor" stroke-width="1.5" fill="none"></path>
+            </svg>
+            <div>Drag & drop files here, or click to browse</div>
+            <small>Max 100 MB per file (demo). Supported: PDF, DOCX, PPTX.</small>
+          </div>
+        </div>
+
+        <div id="file-list" class="file-list" aria-live="polite"></div>
+
+        <div class="actions-row">
+          <label class="select-inline">Compression level:
+            <select id="compress-level">
+              <option value="high">High (max reduction)</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low (better quality)</option>
+            </select>
+          </label>
+          <button id="start-all" class="btn">Compress All</button>
+        </div>
+
+        <p class="notes">This demo uses a server stub to simulate compression. See README for integrating real compressors.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© DocFlow</div>
+      <div class="small-links"><a href="about.html">Privacy</a> · <a href="contact.html">Support</a></div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
