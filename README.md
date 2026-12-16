@@ -1,36 +1,25 @@
-# 📄 DocFlow
+# Convertify
 
-DocFlow is a lightweight and powerful web application that allows users to easily **convert PDF files into multiple formats** and **convert images between different types**.  
-It is built to provide a simple, user-friendly interface with fast and secure file processing.
+**DocFlow interface · Express · LibreOffice**
 
----
+A browser interface for document conversion with drag-and-drop uploads, per-file progress and a Node.js server that runs LibreOffice.
 
-## ✨ Features
+[Upload interface](frontend/index.html) · [Browser logic](frontend/app.js) · [Conversion endpoint](backend/server.js)
 
-- 🔄 **PDF Conversion**
-  - PDF ➝ Word (DOCX)
-  - PDF ➝ Excel (XLSX)
-  - PDF ➝ PowerPoint (PPTX)
-  - PDF ➝ Text (TXT)
-  - PDF ➝ Images (JPG/PNG)
+## Run locally
 
-- 🖼 **Image Conversion**
-  - JPG ➝ PNG
-  - PNG ➝ JPG
-  - WEBP ➝ JPG/PNG
-  - Other formats support
+Install Node.js, npm and LibreOffice. Check that `soffice --version` works in the same terminal.
 
-- 📂 **Batch Conversion** – Upload multiple files at once  
-- ⚡ **Fast Processing** – Optimized for speed and efficiency  
-- 🔒 **Secure** – Files are handled safely and never stored permanently  
+```sh
+cd backend
+npm install
+npm start
+```
 
----
+Open [localhost on port 3000](http://localhost:3000/). Try a small disposable document and select PDF as the target. Open the downloaded file to check the result.
 
-## 🚀 Getting Started
+## Conversion flow
 
-### Prerequisites
-Make sure you have installed:
-- [Node.js](https://nodejs.org/) (v18+ recommended)  
-- [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)  
+The browser posts multipart data to `POST /api/convert` with a `file` and a `target`. Multer receives the upload and LibreOffice performs the conversion. Supported formats depend on the installed LibreOffice filters.
 
-
+Keep this demo on a trusted machine. Review input validation, file isolation and cleanup before accepting public uploads.
